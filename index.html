@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Meta Car Search — موسع للسوق العراقي</title>
+  <style>
+    :root{--bg:#0b0d12;--card:#121622;--muted:#a6b0c3;--accent:#4fd1c5;--accent2:#7c3aed;--text:#e6ebf5;--danger:#ef4444}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0d12,#0e1220);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial}
+    .container{max-width:1100px;margin:32px auto;padding:0 16px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:42px;height:42px;border-radius:12px;background:radial-gradient(circle at 30% 30%,#3b82f6,#06b6d4);display:grid;place-items:center;font-weight:800}
+
+    h1{font-size:clamp(18px,2.6vw,28px);margin:0}
+    .muted{color:var(--muted)}
+
+    .card{background:linear-gradient(180deg,#121622,#0f1421);border:1px solid #1e2233;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .card.pad{padding:16px}
+
+    .grid{display:grid;gap:16px}
+    .grid.cols{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+    label{font-size:12px;color:var(--muted)}
+    input,select{width:100%;padding:10px 12px;border:1px solid #2a3044;background:#0d1322;color:var(--text);border-radius:10px;outline:none}
+    input:focus,select:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+
+    .row{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-7{grid-column:span 7}.col-8{grid-column:span 8}.col-9{grid-column:span 9}.col-12{grid-column:span 12}
+
+    @media (max-width:720px){.row{grid-template-columns:repeat(6,1fr)}.col-md-6{grid-column:span 6}.header{flex-direction:column;align-items:flex-start}}
+
+    .btn{appearance:none;border:none;border-radius:12px;padding:11px 14px;background:#1f2937;color:var(--text);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+    .btn:hover{filter:brightness(1.1)}
+    .btn.primary{background:linear-gradient(90deg,#3b82f6,#06b6d4)}
+    .btn.secondary{background:#2a3044}
+    .btn.ghost{background:transparent;border:1px dashed #2a3044}
+
+    .source{display:flex;align-items:center;gap:12px}
+    .tag{font-size:11px;color:#111827;background:var(--accent);padding:4px 8px;border-radius:999px;margin-inline-start:auto}
+    .flex{display:flex;gap:10px;flex-wrap:wrap}
+    .between{display:flex;align-items:center;justify-content:space-between}
+
+    .hr{height:1px;background:linear-gradient(90deg,transparent,#242a3d,transparent);margin:12px 0}
+
+    .footer{opacity:.8;font-size:12px;margin-top:18px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">964</div>
+        <div>
+          <h1>مُجمّع بحث السيارات — مخصص للسوق العراقي</h1>
+          <div class="muted">اختيار الموديلات صار موسع يغطي السوق العراقي أكثر.</div>
+        </div>
+      </div>
+      <div class="flex">
+        <button class="btn secondary" id="saveBtn">حفظ البحث</button>
+        <button class="btn ghost" id="openAllBtn">فتح الكل</button>
+      </div>
+    </div>
+
+    <div class="card pad" style="margin-top:18px">
+      <div class="row">
+        <div class="col-3 col-md-6">
+          <label>الماركة</label>
+          <select id="brand">
+            <option value="">— اختيار —</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="KIA">KIA</option>
+            <option value="Mercedes">Mercedes</option>
+            <option value="BMW">BMW</option>
+            <option value="Nissan">Nissan</option>
+            <option value="Mazda">Mazda</option>
+            <option value="MG">MG</option>
+            <option value="Chevrolet">Chevrolet</option>
+            <option value="BYD">BYD</option>
+            <option value="Geely">Geely</option>
+            <option value="Chery">Chery</option>
+            <option value="Dodge">Dodge</option>
+            <option value="Jeep">Jeep</option>
+          </select>
+        </div>
+        <div class="col-3 col-md-6">
+          <label>الموديل</label>
+          <select id="model">
+            <option value="">— اختيار —</option>
+          </select>
+        </div>
+        <div class="col-3 col-md-6">
+          <label>من سنة</label>
+          <input id="yearFrom" type="number" placeholder="2010"/>
+        </div>
+        <div class="col-3 col-md-6">
+          <label>إلى سنة</label>
+          <input id="yearTo" type="number" placeholder="2025"/>
+        </div>
+        <div class="col-6 col-md-6">
+          <label>المدينة (اختياري)</label>
+          <input id="city" placeholder="بغداد / أربيل / البصرة"/>
+        </div>
+        <div class="col-6 col-md-6">
+          <label>كلمات إضافية</label>
+          <input id="extra" placeholder="بانوراما، تبريد مقاعد، ضمان..."/>
+        </div>
+        <div class="col-12">
+          <div class="hr"></div>
+          <div class="between">
+            <div>
+              <span class="muted">معاينة الاستعلام:</span>
+              <span id="preview" style="padding:.2rem .4rem;border-radius:6px;border:1px solid #2a3044;background:#0d1322;color:#93c5fd;font-size:12px"></span>
+            </div>
+            <div class="flex">
+              <button class="btn primary" id="searchBtn">بحث</button>
+              <button class="btn" id="copyBtn">نسخ روابط النتائج</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid cols" id="results" style="margin-top:16px"></div>
+    <div class="card pad" style="margin-top:18px">
+      <div class="between"><strong>البحوث المحفوظة</strong><button class="btn ghost" id="clearSaves">مسح الكل</button></div>
+      <div class="grid cols" id="saved"></div>
+    </div>
+    <div class="footer muted">قائمة الموديلات موسعة لتناسب أكثر الماركات المتوفرة بالسوق العراقي.</div>
+  </div>
+
+<script>
+const providers = [
+  {id:'iqcars', name:'IQCars', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:iqcars.net ' + q)}`, color:'#3b82f6', hint:'نتائج من موقع IQCars'},
+  {id:'opensooq', name:'السوق المفتوح', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:iq.opensooq.com ' + q)}`, color:'#10b981', hint:'نتائج من السوق المفتوح'},
+  {id:'facebook', name:'Facebook Marketplace', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:facebook.com/marketplace ' + q)}`, color:'#2563eb', hint:'قد تحتاج تسجيل دخول'},
+  {id:'baghdadsale', name:'Baghdad Sale', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:baghdadsale.com ' + q)}`, color:'#ef4444', hint:'نتائج من Baghdad Sale'},
+  {id:'akosayara', name:'اكو سيارة', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:akosayara.com ' + q)}`, color:'#f59e0b', hint:'نتائج من اكو سيارة'}
+]
+
+const brandModels = {
+  Toyota:["Land Cruiser","Prado","Camry","Corolla","Hilux","Crown","RAV4","Yaris","Fortuner"],
+  Hyundai:["Accent","Elantra","Sonata","Tucson","Santa Fe","Creta","Palisade","Verna","i10","i20"],
+  KIA:["Rio","Cerato","K5 (Optima)","Sportage","Sorento","Seltos","Carnival","Picanto"],
+  Mercedes:["A-Class","C-Class","E-Class","S-Class","CLA","GLA","GLC","GLE","G-Class"],
+  BMW:["1 Series","3 Series","5 Series","7 Series","X1","X3","X5","X6","X7"],
+  Nissan:["Sunny","Micra","Altima","Maxima","Sentra","X-Trail","Qashqai","Patrol","Navara"],
+  Mazda:["Mazda2","Mazda3","Mazda6","CX-3","CX-5","CX-9"],
+  MG:["MG3","MG5","MG6","HS","ZS","RX5"],
+  Chevrolet:["Spark","Cruze","Malibu","Optra","Trax","Blazer","Equinox","Tahoe","Silverado","Camaro","Captiva"],
+  BYD:["F3","Qin","Song","Tang","Han","Seagull"],
+  Geely:["Emgrand","Coolray","Tugella","Okavango"],
+  Chery:["Arrizo 5","Arrizo 6","Tiggo 3","Tiggo 7","Tiggo 8"],
+  Dodge:["Charger","Challenger","Durango","Ram"],
+  Jeep:["Compass","Cherokee","Grand Cherokee","Wrangler","Gladiator"]
+}
+
+const el=(sel)=>document.querySelector(sel)
+const brand=el('#brand'), model=el('#model'), yearFrom=el('#yearFrom'), yearTo=el('#yearTo'), city=el('#city'), extra=el('#extra')
+const preview=el('#preview'), results=el('#results'), saved=el('#saved')
+
+function updateModels(){
+  model.innerHTML='<option value="">— اختيار —</option>'
+  const selected=brand.value
+  if(brandModels[selected]){
+    brandModels[selected].forEach(m=>{
+      const opt=document.createElement('option')
+      opt.value=m
+      opt.textContent=m
+      model.appendChild(opt)
+    })
+  }
+}
+
+function buildTextQuery(){
+  const b=(brand.value||'').trim()
+  const m=(model.value||'').trim()
+  const y1=(yearFrom.value||'').trim(), y2=(yearTo.value||'').trim()
+  const c=(city.value||'').trim()
+  const x=(extra.value||'').trim()
+  const yearPart=(y1&&y2)?`${y1}-${y2}`:(y1||y2||'')
+  const cityPart=c?` ${c}`:''
+  const extraPart=x?` ${x}`:''
+  let base=`${b} ${m}`.trim()
+  if(yearPart) base+=` ${yearPart}`
+  base+=cityPart+extraPart+ ' سيارات العراق'
+  const alt=c?`${b} ${m} ${yearPart} للبيع في ${c}`:`${b} ${m} ${yearPart} للبيع`
+  const q=`${base} OR ${alt}`.replace(/\s+/g,' ').trim()
+  preview.textContent=q
+  return q
+}
+
+function renderCards(q){
+  results.innerHTML=''
+  providers.forEach(p=>{
+    const url=p.url(q)
+    const card=document.createElement('div')
+    card.className='card pad'
+    card.innerHTML=`
+      <div class="source">
+        <div style="width:10px;height:10px;border-radius:50%;background:${p.color}"></div>
+        <div>
+          <div style="font-weight:700">${p.name}</div>
+          <div class="muted" style="font-size:12px">${p.hint}</div>
+        </div>
+        <span class="tag">${new URL(url).host}</span>
+      </div>
+      <div class="hr"></div>
+      <div class="flex">
+        <a class="btn primary" href="${url}" target="_blank" rel="noopener">فتح في ${p.name}</a>
+        <button class="btn secondary" data-copy="${url}">نسخ رابط المصدر</button>
+      </div>
+    `
+    results.appendChild(card)
+  })
+}
+
+['change'].forEach(evt=>{brand.addEventListener(evt,updateModels)})
+['change','keyup'].forEach(evt=>{[brand,model,yearFrom,yearTo,city,extra].forEach(i=> i.addEventListener(evt,()=>{buildTextQuery()}))})
+
+document.body.addEventListener('click',(e)=>{
+  const t=e.target
+  if(t.matches('#searchBtn')) renderCards(buildTextQuery())
+  if(t.matches('#openAllBtn')) providers.forEach(p=>window.open(p.url(buildTextQuery()),'_blank'))
+  if(t.matches('#copyBtn')) navigator.clipboard.writeText(providers.map(p=>`${p.name}: ${p.url(buildTextQuery())}`).join('\n')).then(()=>alert('تم نسخ الروابط'))
+})
+
+updateModels()
+buildTextQuery()
+renderCards(buildTextQuery())
+</script>
+</body>
+</html>
