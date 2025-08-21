@@ -11,38 +11,28 @@
     .header{display:flex;align-items:center;justify-content:space-between;gap:16px}
     .brand{display:flex;align-items:center;gap:12px}
     .logo{width:42px;height:42px;border-radius:12px;background:radial-gradient(circle at 30% 30%,#3b82f6,#06b6d4);display:grid;place-items:center;font-weight:800}
-
     h1{font-size:clamp(18px,2.6vw,28px);margin:0}
     .muted{color:var(--muted)}
-
     .card{background:linear-gradient(180deg,#121622,#0f1421);border:1px solid #1e2233;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
     .card.pad{padding:16px}
-
     .grid{display:grid;gap:16px}
     .grid.cols{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-
     label{font-size:12px;color:var(--muted)}
     input,select{width:100%;padding:10px 12px;border:1px solid #2a3044;background:#0d1322;color:var(--text);border-radius:10px;outline:none}
     input:focus,select:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
-
     .row{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
     .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-7{grid-column:span 7}.col-8{grid-column:span 8}.col-9{grid-column:span 9}.col-12{grid-column:span 12}
-
     @media (max-width:720px){.row{grid-template-columns:repeat(6,1fr)}.col-md-6{grid-column:span 6}.header{flex-direction:column;align-items:flex-start}}
-
     .btn{appearance:none;border:none;border-radius:12px;padding:11px 14px;background:#1f2937;color:var(--text);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
     .btn:hover{filter:brightness(1.1)}
     .btn.primary{background:linear-gradient(90deg,#3b82f6,#06b6d4)}
     .btn.secondary{background:#2a3044}
     .btn.ghost{background:transparent;border:1px dashed #2a3044}
-
     .source{display:flex;align-items:center;gap:12px}
     .tag{font-size:11px;color:#111827;background:var(--accent);padding:4px 8px;border-radius:999px;margin-inline-start:auto}
     .flex{display:flex;gap:10px;flex-wrap:wrap}
     .between{display:flex;align-items:center;justify-content:space-between}
-
     .hr{height:1px;background:linear-gradient(90deg,transparent,#242a3d,transparent);margin:12px 0}
-
     .footer{opacity:.8;font-size:12px;margin-top:18px}
   </style>
 </head>
@@ -53,7 +43,7 @@
         <div class="logo">964</div>
         <div>
           <h1>مُجمّع بحث السيارات — مخصص للسوق العراقي</h1>
-          <div class="muted">اختيار الموديلات صار موسع يغطي السوق العراقي أكثر.</div>
+          <div class="muted">اختيار الموديلات صار موسع يغطي السوق العراقي أكثر. الروابط تفتح على المصدر مباشرة.</div>
         </div>
       </div>
       <div class="flex">
@@ -123,22 +113,32 @@
     </div>
 
     <div class="grid cols" id="results" style="margin-top:16px"></div>
+
     <div class="card pad" style="margin-top:18px">
       <div class="between"><strong>البحوث المحفوظة</strong><button class="btn ghost" id="clearSaves">مسح الكل</button></div>
       <div class="grid cols" id="saved"></div>
     </div>
-    <div class="footer muted">قائمة الموديلات موسعة لتناسب أكثر الماركات المتوفرة بالسوق العراقي.</div>
+
+    <div class="footer muted">نصيحة: إذا خصائص الضغط ما تفتح تبويبات، فعل السماح بالبوب-أب للموقع. أضف ملف <code>.nojekyll</code> بالريبو حتى تتفادى مشاكل المعالجة.</div>
   </div>
 
 <script>
+// ========= مصادر البحث =========
 const providers = [
-  {id:'iqcars', name:'IQCars', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:iqcars.net ' + q)}`, color:'#3b82f6', hint:'نتائج من موقع IQCars'},
-  {id:'opensooq', name:'السوق المفتوح', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:iq.opensooq.com ' + q)}`, color:'#10b981', hint:'نتائج من السوق المفتوح'},
-  {id:'facebook', name:'Facebook Marketplace', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:facebook.com/marketplace ' + q)}`, color:'#2563eb', hint:'قد تحتاج تسجيل دخول'},
-  {id:'baghdadsale', name:'Baghdad Sale', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:baghdadsale.com ' + q)}`, color:'#ef4444', hint:'نتائج من Baghdad Sale'},
-  {id:'akosayara', name:'اكو سيارة', url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:akosayara.com ' + q)}`, color:'#f59e0b', hint:'نتائج من اكو سيارة'}
-]
+  { id:'iqcars', name:'IQCars', color:'#3b82f6', hint:'نتائج من موقع IQCars',
+    url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:iqcars.net ' + q)}` },
+  { id:'opensooq', name:'السوق المفتوح', color:'#10b981', hint:'نتائج من السوق المفتوح (العراق)',
+    url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:iq.opensooq.com ' + q)}` },
+  { id:'baghdadsale', name:'BaghdadSale', color:'#ef4444', hint:'نتائج من BaghdadSale',
+    url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:baghdadsale.com ' + q)}` },
+  // ملاحظة: افترضت الدومين التالي لاكو سيارة. إذا يطلع مختلف نعدّله بثواني
+  { id:'akosayara', name:'اكو سيارة', color:'#f59e0b', hint:'نتائج من اكو سيارة',
+    url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:akosayara.com ' + q)}` },
+  { id:'facebook', name:'Facebook Marketplace', color:'#2563eb', hint:'قد تحتاج تسجيل دخول لعرض الأسعار',
+    url:(q)=>`https://www.google.com/search?q=${encodeURIComponent('site:facebook.com/marketplace ' + q)}` }
+];
 
+// ========= قائمة موديلات موسعة حسب السوق العراقي =========
 const brandModels = {
   Toyota:["Land Cruiser","Prado","Camry","Corolla","Hilux","Crown","RAV4","Yaris","Fortuner"],
   Hyundai:["Accent","Elantra","Sonata","Tucson","Santa Fe","Creta","Palisade","Verna","i10","i20"],
@@ -154,50 +154,56 @@ const brandModels = {
   Chery:["Arrizo 5","Arrizo 6","Tiggo 3","Tiggo 7","Tiggo 8"],
   Dodge:["Charger","Challenger","Durango","Ram"],
   Jeep:["Compass","Cherokee","Grand Cherokee","Wrangler","Gladiator"]
-}
+};
 
-const el=(sel)=>document.querySelector(sel)
-const brand=el('#brand'), model=el('#model'), yearFrom=el('#yearFrom'), yearTo=el('#yearTo'), city=el('#city'), extra=el('#extra')
-const preview=el('#preview'), results=el('#results'), saved=el('#saved')
+const el = (sel)=>document.querySelector(sel);
+const brand = el('#brand'), model = el('#model'), yearFrom = el('#yearFrom'), yearTo = el('#yearTo'), city = el('#city'), extra = el('#extra');
+const preview = el('#preview'), results = el('#results'), saved = el('#saved');
 
 function updateModels(){
-  model.innerHTML='<option value="">— اختيار —</option>'
-  const selected=brand.value
+  model.innerHTML = '<option value="">— اختيار —</option>';
+  const selected = brand.value;
   if(brandModels[selected]){
     brandModels[selected].forEach(m=>{
-      const opt=document.createElement('option')
-      opt.value=m
-      opt.textContent=m
-      model.appendChild(opt)
-    })
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = m;
+      model.appendChild(opt);
+    });
   }
 }
 
+// يبني نص البحث (عربي + بديل) ويعرضه بالمعاينة
 function buildTextQuery(){
-  const b=(brand.value||'').trim()
-  const m=(model.value||'').trim()
-  const y1=(yearFrom.value||'').trim(), y2=(yearTo.value||'').trim()
-  const c=(city.value||'').trim()
-  const x=(extra.value||'').trim()
-  const yearPart=(y1&&y2)?`${y1}-${y2}`:(y1||y2||'')
-  const cityPart=c?` ${c}`:''
-  const extraPart=x?` ${x}`:''
-  let base=`${b} ${m}`.trim()
-  if(yearPart) base+=` ${yearPart}`
-  base+=cityPart+extraPart+ ' سيارات العراق'
-  const alt=c?`${b} ${m} ${yearPart} للبيع في ${c}`:`${b} ${m} ${yearPart} للبيع`
-  const q=`${base} OR ${alt}`.replace(/\s+/g,' ').trim()
-  preview.textContent=q
-  return q
+  const b = (brand.value||'').trim();
+  const m = (model.value||'').trim();
+  const y1 = (yearFrom.value||'').trim(), y2 = (yearTo.value||'').trim();
+  const c = (city.value||'').trim();
+  const x = (extra.value||'').trim();
+
+  const yearPart = (y1 && y2) ? `${y1}-${y2}` : (y1||y2||'');
+  const cityPart = c ? ` ${c}` : '';
+  const extraPart = x ? ` ${x}` : '';
+
+  let base = `${b} ${m}`.trim();
+  if(yearPart) base += ` ${yearPart}`;
+  base += cityPart + extraPart + ' سيارات العراق';
+
+  const alt = c ? `${b} ${m} ${yearPart} للبيع في ${c}` : `${b} ${m} ${yearPart} للبيع`;
+
+  const q = `${base} OR ${alt}`.replace(/\s+/g,' ').trim();
+  preview.textContent = q;
+  return q;
 }
 
+// يرسم بطاقات المصادر وروابطها
 function renderCards(q){
-  results.innerHTML=''
+  results.innerHTML = '';
   providers.forEach(p=>{
-    const url=p.url(q)
-    const card=document.createElement('div')
-    card.className='card pad'
-    card.innerHTML=`
+    const url = p.url(q);
+    const card = document.createElement('div');
+    card.className = 'card pad';
+    card.innerHTML = `
       <div class="source">
         <div style="width:10px;height:10px;border-radius:50%;background:${p.color}"></div>
         <div>
@@ -210,25 +216,94 @@ function renderCards(q){
       <div class="flex">
         <a class="btn primary" href="${url}" target="_blank" rel="noopener">فتح في ${p.name}</a>
         <button class="btn secondary" data-copy="${url}">نسخ رابط المصدر</button>
-      </div>
-    `
-    results.appendChild(card)
-  })
+      </div>`;
+    results.appendChild(card);
+  });
 }
 
-['change'].forEach(evt=>{brand.addEventListener(evt,updateModels)})
-['change','keyup'].forEach(evt=>{[brand,model,yearFrom,yearTo,city,extra].forEach(i=> i.addEventListener(evt,()=>{buildTextQuery()}))})
+// حفظ واسترجاع البحوث
+function saveSearch(){
+  const q = buildTextQuery();
+  const item = { id: Date.now(), brand: brand.value, model: model.value, y1: yearFrom.value, y2: yearTo.value, city: city.value, extra: extra.value, q };
+  const list = JSON.parse(localStorage.getItem('savedSearches')||'[]');
+  list.unshift(item);
+  localStorage.setItem('savedSearches', JSON.stringify(list.slice(0,12)));
+  renderSaved();
+}
+
+function renderSaved(){
+  const list = JSON.parse(localStorage.getItem('savedSearches')||'[]');
+  saved.innerHTML = '';
+  if(!list.length){ saved.innerHTML = '<div class="muted">ماكو بحوث محفوظة بعد.</div>'; return; }
+  list.forEach(it=>{
+    const card = document.createElement('div');
+    card.className = 'card pad';
+    card.innerHTML = `
+      <div style="font-weight:700;margin-bottom:6px">${[it.brand,it.model,it.y1||'',it.y2||''].filter(Boolean).join(' • ')}</div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px">${it.q}</div>
+      <div class="flex">
+        <button class="btn" data-load="${it.id}">تحميل</button>
+        <button class="btn ghost" data-del="${it.id}">حذف</button>
+      </div>`;
+    saved.appendChild(card);
+  });
+}
+
+// فتح الكل ونسخ الروابط
+function openAll(){
+  const q = buildTextQuery();
+  providers.forEach(p=> window.open(p.url(q),'_blank','noopener'));
+}
+function copyAllLinks(){
+  const q = buildTextQuery();
+  const lines = providers.map(p=>`${p.name}: ${p.url(q)}`).join('\n');
+  navigator.clipboard.writeText(lines).then(()=> alert('تم نسخ روابط النتائج ✅'));
+}
+
+// أحداث
+['change'].forEach(evt=>{ brand.addEventListener(evt, ()=>{ updateModels(); buildTextQuery(); }); });
+['change','keyup'].forEach(evt=>{ [model,yearFrom,yearTo,city,extra].forEach(i=> i.addEventListener(evt, ()=>{ buildTextQuery(); })); });
 
 document.body.addEventListener('click',(e)=>{
-  const t=e.target
-  if(t.matches('#searchBtn')) renderCards(buildTextQuery())
-  if(t.matches('#openAllBtn')) providers.forEach(p=>window.open(p.url(buildTextQuery()),'_blank'))
-  if(t.matches('#copyBtn')) navigator.clipboard.writeText(providers.map(p=>`${p.name}: ${p.url(buildTextQuery())}`).join('\n')).then(()=>alert('تم نسخ الروابط'))
-})
+  const t = e.target;
+  if(t.matches('#searchBtn')) renderCards(buildTextQuery());
+  if(t.matches('#openAllBtn')) openAll();
+  if(t.matches('#copyBtn')) copyAllLinks();
+  if(t.matches('#saveBtn')) saveSearch();
+  if(t.matches('#clearSaves')){ localStorage.removeItem('savedSearches'); renderSaved(); }
+  if(t.dataset && t.dataset.copy){ navigator.clipboard.writeText(t.dataset.copy).then(()=> alert('تم النسخ ✅')); }
+  if(t.dataset && t.dataset.load){
+    const list = JSON.parse(localStorage.getItem('savedSearches')||'[]');
+    const it = list.find(x=> String(x.id)===String(t.dataset.load));
+    if(it){
+      brand.value = it.brand||''; updateModels(); model.value = it.model||''; yearFrom.value = it.y1||''; yearTo.value = it.y2||''; city.value = it.city||''; extra.value = it.extra||'';
+      const q = buildTextQuery(); renderCards(q);
+    }
+  }
+  if(t.dataset && t.dataset.del){
+    const list = JSON.parse(localStorage.getItem('savedSearches')||'[]').filter(x=> String(x.id)!==String(t.dataset.del));
+    localStorage.setItem('savedSearches', JSON.stringify(list)); renderSaved();
+  }
+});
 
-updateModels()
-buildTextQuery()
-renderCards(buildTextQuery())
+// Deep-link عبر URL params
+(function initFromURL(){
+  const p = new URLSearchParams(location.search);
+  if(p.size){
+    brand.value = p.get('brand')||''; updateModels();
+    model.value = p.get('model')||'';
+    yearFrom.value = p.get('y1')||'';
+    yearTo.value = p.get('y2')||'';
+    city.value = p.get('city')||'';
+    extra.value = p.get('x')||'';
+  }
+})();
+
+// تشغيل أولي
+updateModels();
+renderSaved();
+buildTextQuery();
+renderCards(buildTextQuery());
 </script>
 </body>
 </html>
